@@ -49,7 +49,7 @@ jobs:
         run: grep -q "<title>" index.html
 
       - name: Check website heading
-        run: grep -q "Hello GitHub Actions!" index.html
+       run: grep -q "My Second GitHub Actions Test" index.html
 
       - name: Test completed
         run: echo "All tests passed successfully"
