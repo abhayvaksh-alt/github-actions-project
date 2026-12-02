@@ -1,24 +1,70 @@
 
-name: My First GitHub Actions
+
+name: Advanced GitHub Actions Pipeline
 
 on:
   push:
     branches:
       - main
 
+  pull_request:
+    branches:
+      - main
+
 jobs:
+
   build:
+    name: Build Project
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download source code
+      - name: Checkout source code
         uses: actions/checkout@v4
 
       - name: Display welcome message
-        run: echo "Hello Abhay! GitHub Actions is working."
+        run: echo "Welcome to my DevOps project"
 
-      - name: Check project files
+      - name: Check current directory
+        run: pwd
+
+      - name: Display project files
         run: ls -la
 
-      - name: Test HTML file
+      - name: Check HTML file
         run: test -f index.html
+
+      - name: Display HTML content
+        run: cat index.html
+
+  test:
+    name: Test Project
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Check HTML title
+        run: grep -q "<title>" index.html
+
+      - name: Check website heading
+        run: grep -q "Hello GitHub Actions!" index.html
+
+      - name: Test completed
+        run: echo "All tests passed successfully"
+
+  deploy:
+    name: Deployment Preparation
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Prepare deployment
+        run: echo "Preparing website for deployment"
+
+      - name: Deployment status
+        run: echo "Deployment preparation completed"
